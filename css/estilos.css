@@ -86,6 +86,61 @@ body {
 
 button { font: inherit; color: inherit; }
 
+/* Portada */
+.inicio {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 6dvh, 52px);
+  text-align: center;
+}
+.inicio[hidden], .todo[hidden] { display: none; }
+.inicio-centro { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.inicio-logo {
+  width: min(50vw, 30dvh, 220px);
+  height: auto;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
+}
+.inicio-titulo {
+  margin: 0;
+  font: 700 clamp(42px, 12vw, 60px)/1.05 'Alegreya SC', Georgia, serif;
+  letter-spacing: .01em;
+}
+.inicio-lema { margin: 0; max-width: 21em; font-size: clamp(20px, 2.4vw + 10px, 26px); }
+.inicio-lema span { display: block; text-wrap: balance; }
+.jugar {
+  width: min(100%, 22rem);
+  min-height: 80px;
+  padding: .5rem 1.2rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--oro);
+  color: #2b1d02; /* más de 9:1 sobre el oro */
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a8791a, 0 8px 16px rgba(0, 0, 0, .3);
+  transition: transform .12s;
+  touch-action: manipulation;
+}
+.jugar:active { transform: translateY(3px); box-shadow: 0 1px 0 #a8791a, 0 4px 10px rgba(0, 0, 0, .3); }
+.jugar:focus-visible { outline: 4px solid var(--marfil); outline-offset: 4px; }
+@media (min-width: 700px) and (min-height: 700px) {
+  .inicio-logo { width: min(30dvh, 280px); }
+  .jugar { min-height: 92px; font-size: 2rem; }
+}
+
+/* La mesa aparece con un fundido al pulsar «Jugar» */
+.todo { animation: aparece .35s ease-out; }
+@keyframes aparece { from { opacity: 0; } }
+
 /* Cabecera */
 .cabecera {
   max-width: 720px;
@@ -93,6 +148,7 @@ button { font: inherit; color: inherit; }
   padding: 18px 16px 4px;
   text-align: center;
 }
+h1:focus { outline: none; }
 h1 {
   font: 700 clamp(34px, 8vw, 48px)/1.05 'Alegreya SC', Georgia, serif;
   margin: 0;

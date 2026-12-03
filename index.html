@@ -31,9 +31,19 @@
     </defs>
   </svg>
 
-  <div class="todo" id="todo">
+  <!-- Portada -->
+  <section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
+    <div class="inicio-centro">
+      <img class="inicio-logo" src="icons/logo.svg" alt="" width="200" height="200">
+      <h1 class="inicio-titulo" id="inicio-titulo">Las cuarenta</h1>
+      <p class="inicio-lema"><span>Solitario sencillo con la baraja española.</span> <span>Suba cada carta a su palo, en orden y&nbsp;a&nbsp;su&nbsp;ritmo.</span></p>
+    </div>
+    <button type="button" class="jugar" id="jugar">Jugar</button>
+  </section>
+
+  <div class="todo" id="todo" hidden>
     <header class="cabecera">
-      <h1>Las cuarenta</h1>
+      <h1 id="titulo" tabindex="-1">Las cuarenta</h1>
       <p class="entrada" id="entrada">Toque la carta que pueda subir a su palo. Van en orden: después del as, el 2; después del 2, el 3…</p>
       <div class="opciones" id="opciones" role="group" aria-label="Duración de la partida"></div>
     </header>

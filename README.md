@@ -16,7 +16,7 @@ Se guardan en el dispositivo (`localStorage`) la duración elegida y la partida 
 ## Archivos
 
 ```
-index.html                 La pantalla del juego y los símbolos de los palos (SVG)
+index.html                 Portada (logo, descripción y «Jugar»), mesa y símbolos de los palos (SVG)
 css/estilos.css            Aspecto
 js/reglas.js               Reglas, reparto con la garantía de jugada, niveles y textos
 js/juego.js                Funcionamiento: dibujo de las cartas, toques, pista, guardado

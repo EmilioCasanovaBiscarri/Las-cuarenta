@@ -1,6 +1,6 @@
 /* Service worker de Las cuarenta.
    Cambie VERSION cuando modifique archivos para que todos los dispositivos reciban la nueva versión. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'lascuarenta-' + VERSION;
 
 const RECURSOS = [
@@ -13,6 +13,7 @@ const RECURSOS = [
   'fonts/atkinson-400.woff2',
   'fonts/atkinson-700.woff2',
   'fonts/alegreya-sc-700.woff2',
+  'icons/logo.svg',
   'icons/favicon.svg',
   'icons/favicon.ico',
   'icons/apple-touch-icon.png',

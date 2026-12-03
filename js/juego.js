@@ -247,7 +247,7 @@
 
   // Cualquier toque en la pantalla quita la pista y vuelve a empezar la cuenta.
   document.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('.carta')) armarPista();
+    if (partida && !e.target.closest('.carta')) armarPista();
   });
 
   opcionesEl.addEventListener('click', (e) => {
@@ -266,11 +266,17 @@
   const pedido = new URLSearchParams(location.search).get('nivel');
   if (R.NIVEL[pedido]) guardar(CLAVE_NIVEL, pedido);
 
-  let guardada = null;
-  try { guardada = JSON.parse(leer(CLAVE_PARTIDA)); } catch (e) { guardada = null; }
-  const nivel = nivelGuardado();
-  if (guardada && guardada.nivel === nivel && R.esValida(guardada)) empezar(nivel, guardada);
-  else empezar(nivel);
+  // La partida empieza al pulsar «Jugar» en la portada. Si quedó una a medias, se retoma.
+  $('jugar').addEventListener('click', () => {
+    $('inicio').hidden = true;
+    todoEl.hidden = false;
+    let guardada = null;
+    try { guardada = JSON.parse(leer(CLAVE_PARTIDA)); } catch (e) { guardada = null; }
+    const nivel = nivelGuardado();
+    if (guardada && guardada.nivel === nivel && R.esValida(guardada)) empezar(nivel, guardada);
+    else empezar(nivel);
+    $('titulo').focus({ preventScroll: true });
+  });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => {
