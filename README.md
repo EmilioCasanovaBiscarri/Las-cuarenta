@@ -1,5 +1,7 @@
 # Las cuarenta
 
+**Jugar:** https://lascuarenta.github.io/
+
 Solitario sencillo con la baraja española, pensado para personas con Alzheimer, deterioro cognitivo o demencia. Hermano de «Capicúa», «Dicho y hecho», «Garbanzo negro», «Que ni pintado» y «Cada mochuelo a su olivo».
 
 Arriba están los cuatro palos (oros, copas, espadas y bastos), cada uno con su as ya colocado. Abajo hay tres cartas boca arriba. Al tocar una carta que es la siguiente de su palo, sube sola a su montón y su hueco se rellena con otra del mazo.
@@ -25,6 +27,7 @@ icons/                     Logo «Cuatro ases» e iconos (ver icons/LEEME.md)
 manifest.webmanifest       Datos de la app instalable
 sw.js                      Service worker: lo guarda todo para jugar sin conexión
 herramientas/comprobar.js  Simula miles de partidas y comprueba que nunca faltan jugadas
+herramientas/og-image.html Plantilla de la tarjeta para compartir (icons/og-image.png); dentro explica cómo regenerarla
 ```
 
 ## Probarlo en el ordenador

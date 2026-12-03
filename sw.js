@@ -1,6 +1,6 @@
 /* Service worker de Las cuarenta.
    Cambie VERSION cuando modifique archivos para que todos los dispositivos reciban la nueva versión. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'lascuarenta-' + VERSION;
 
 const RECURSOS = [

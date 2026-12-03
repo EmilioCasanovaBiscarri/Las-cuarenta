@@ -12,6 +12,7 @@ Los cuatro palos de la baraja española (oros, copas, espadas y bastos) en cuadr
 | `icon-512.png`, `icon-192.png` | Iconos de la PWA (`purpose: "any"`) |
 | `logo-maskable.svg`, `icon-maskable-512.png`, `icon-maskable-192.png` | Iconos «maskable» para Android: el dibujo queda dentro de la zona segura |
 | `apple-touch-icon.png` | Icono de 180 px para iPhone y iPad |
+| `og-image.png` | Tarjeta de 1200×630 que aparece al compartir el enlace (WhatsApp, redes, etc.). Se genera con `herramientas/og-image.html` |
 | `favicon.svg`, `favicon.ico`, `favicon-32.png`, `favicon-16.png` | Favicon: sin marco y con los palos más grandes, para que se lean a tamaño diminuto |
 
 ## Colores

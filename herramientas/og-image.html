@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Plantilla de la tarjeta para compartir (icons/og-image.png, 1200×630).
+     Para regenerarla, desde la carpeta del proyecto:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+       --window-size=1200,630 --screenshot="$PWD/icons/og-image.png" "file://$PWD/herramientas/og-image.html" -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Alegreya SC'; src: url('../fonts/alegreya-sc-700.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  background: #fbf6e9;
+  color: #1f4a32;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding: 0 80px;
+  box-sizing: border-box;
+}
+img { width: 290px; height: 290px; flex: none; filter: drop-shadow(0 12px 22px rgba(31, 74, 50, .18)); }
+h1 { font: 700 96px/1 'Alegreya SC', Georgia, serif; margin: 0 0 24px; color: #2a6b45; white-space: nowrap; letter-spacing: .01em; }
+p { font: 400 31px/1.45 'Atkinson Hyperlegible', sans-serif; margin: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <img src="../icons/logo.svg" alt="">
+  <div>
+    <h1>Las cuarenta</h1>
+    <p>Solitario sencillo con la baraja española.<br>Suba cada carta a su palo, en orden y a su ritmo.</p>
+  </div>
+</body>
+</html>
