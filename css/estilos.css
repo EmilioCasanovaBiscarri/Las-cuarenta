@@ -1,0 +1,324 @@
+/* Las cuarenta
+   Tapete verde de mesa camilla, cartas marfil y oro de acento.
+   Alegreya SC para el título y los números; Atkinson Hyperlegible para leer. */
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../fonts/atkinson-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../fonts/atkinson-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alegreya SC';
+  src: url('../fonts/alegreya-sc-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --tapete: #2a6b45;
+  --tapete-borde: #1f5537;
+  --marfil: #fbf6e9;
+  --tinta: #f6f0dc;
+  --suave: #d9eadc;
+  --oro: #e3ad2c;
+  --verde-oscuro: #1f3a2a;
+
+  /* Tamaños. Preparado para una opción de «letra y cartas más grandes» (ver más abajo). */
+  --letra: 18px;
+  --ancho-mano: 470px;
+  --ancho-montones: 520px;
+}
+
+/* El tema oscuro solo oscurece el tapete: las cartas siguen siendo marfil. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tapete: #153c29;
+    --tapete-borde: #0f2d1f;
+    --suave: #c3dccb;
+  }
+}
+
+/* Tableta y ordenador: más sitio, cartas y letra más grandes */
+@media (min-width: 700px) and (min-height: 700px) {
+  :root {
+    --letra: 21px;
+    --ancho-mano: 620px;
+    --ancho-montones: 640px;
+  }
+}
+
+/* Letra y cartas más grandes: basta con poner data-tamano="grande" en <html>
+   (juego.js lo hace si encuentra 'lascuarenta-tamano' = 'grande' en localStorage). */
+:root[data-tamano='grande'] {
+  --letra: 22px;
+  --ancho-mano: 600px;
+  --ancho-montones: 640px;
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  :root[data-tamano='grande'] {
+    --letra: 24px;
+    --ancho-mano: 720px;
+    --ancho-montones: 760px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 30%, var(--tapete), var(--tapete-borde) 80%) fixed;
+  background-color: var(--tapete-borde);
+  color: var(--tinta);
+  font: var(--letra)/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+button { font: inherit; color: inherit; }
+
+/* Cabecera */
+.cabecera {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 4px;
+  text-align: center;
+}
+h1 {
+  font: 700 clamp(34px, 8vw, 48px)/1.05 'Alegreya SC', Georgia, serif;
+  margin: 0;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+.entrada {
+  margin: 8px auto 0;
+  max-width: 32em;
+  color: var(--suave);
+  font-size: 1em;
+  text-wrap: balance;
+}
+.opciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.opcion {
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, .45);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1em;
+}
+.opcion[aria-pressed='true'] {
+  background: var(--marfil);
+  color: var(--verde-oscuro);
+  border-color: var(--marfil);
+  font-weight: 700;
+}
+
+.opcion:focus-visible, .carta:focus-visible, .otra:focus-visible {
+  outline: 4px solid var(--oro);
+  outline-offset: 3px;
+}
+
+/* Mesa */
+.mesa {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4px 16px 32px;
+}
+.rotulo {
+  text-align: center;
+  color: var(--suave);
+  font-size: 1em;
+  font-weight: 400;
+  margin: 14px 0 8px;
+}
+
+.montones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2.5vw, 18px);
+  max-width: var(--ancho-montones);
+  margin: 0 auto;
+}
+.monton {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+}
+.monton svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35));
+}
+.monton.sube svg { animation: sube .45s ease-out; }
+@keyframes sube {
+  40% { transform: scale(1.08); }
+}
+.monton .hecho {
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--oro);
+  color: #3a2a05;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+.nombre-palo {
+  text-align: center;
+  font-size: .9em;
+  margin-top: 4px;
+  color: var(--suave);
+}
+
+.mano {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 28px);
+  max-width: var(--ancho-mano);
+  margin: 0 auto;
+}
+.hueco {
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, .2);
+  position: relative;
+}
+.carta {
+  position: absolute;
+  inset: -2px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: transform .15s;
+  touch-action: manipulation;
+}
+.carta svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .4));
+}
+@media (hover: hover) {
+  .carta:hover { transform: translateY(-4px); }
+}
+.carta.no { animation: tiembla .45s; }
+@keyframes tiembla {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.carta.pista svg { animation: brilla 1.6s ease-in-out infinite; }
+@keyframes brilla {
+  50% { filter: drop-shadow(0 0 14px #ffe08a) drop-shadow(0 0 4px #ffe08a); }
+}
+.carta.entra { animation: entra .35s ease-out; }
+@keyframes entra {
+  from { opacity: 0; transform: translateY(24px) scale(.92); }
+}
+
+.mensaje {
+  min-height: 3.2em;
+  text-align: center;
+  font-size: 1.12em;
+  margin: 16px auto 0;
+  max-width: 30em;
+  text-wrap: balance;
+}
+.quedan {
+  text-align: center;
+  color: var(--suave);
+  margin: 0;
+}
+
+/* Carta que vuela a su montón */
+.vuela {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform .5s cubic-bezier(.3, .7, .3, 1);
+}
+.vuela svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .45));
+}
+
+/* Enhorabuena */
+.final {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 25, 16, .6);
+  padding: 20px;
+  z-index: 10;
+}
+.final[hidden] { display: none; }
+.panel {
+  background: var(--marfil);
+  color: var(--verde-oscuro);
+  border-radius: 18px;
+  padding: 30px 26px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+  animation: entra .4s ease-out;
+}
+.panel h2 {
+  font: 700 36px/1.1 'Alegreya SC', Georgia, serif;
+  margin: 8px 0 10px;
+}
+.panel p { margin: 0 0 22px; font-size: 1.05em; }
+.palitos { display: flex; justify-content: center; gap: 10px; }
+.palitos svg { width: 42px; height: 42px; }
+.otra {
+  min-height: 56px;
+  padding: 10px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a6b45;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+/* Pantallas bajas (móvil apaisado): todo un poco más compacto */
+@media (max-height: 520px) and (orientation: landscape) {
+  .cabecera { padding-top: 8px; }
+  .entrada { display: none; }
+  .montones { max-width: 340px; }
+  .mano { max-width: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Las cuarenta</title>
+  <meta name="description" content="Solitario sencillo con la baraja española. Suba cada carta a su palo, en orden y a su ritmo.">
+
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2a6b45">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Las cuarenta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/alegreya-sc-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Símbolos de los palos: dibujos originales, sin copiar ninguna baraja comercial -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="s-oros" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e3ad2c" stroke="#8a5a0b" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="#f2cd62" stroke="#8a5a0b" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="#b8352a"/></symbol>
+      <symbol id="s-copas" viewBox="0 0 40 40"><path d="M8 5h24c0 11-4.5 17-12 18C12.5 22 8 16 8 5z" fill="#c0392b" stroke="#6e1a12" stroke-width="1.6"/><rect x="8.5" y="8" width="23" height="3" fill="#e3ad2c"/><rect x="18.3" y="22.5" width="3.4" height="8" fill="#e3ad2c" stroke="#8a5a0b" stroke-width=".8"/><ellipse cx="20" cy="33.5" rx="9" ry="3.4" fill="#c0392b" stroke="#6e1a12" stroke-width="1.4"/></symbol>
+      <symbol id="s-espadas" viewBox="0 0 40 40"><path d="M20 1.5l3.2 6.5v19.5h-6.4V8z" fill="#a9c4e3" stroke="#1f4e8c" stroke-width="1.4"/><path d="M20 4v23" stroke="#1f4e8c" stroke-width=".8"/><rect x="9" y="27" width="22" height="3.4" rx="1.7" fill="#1f4e8c"/><rect x="18" y="30.4" width="4" height="5.6" fill="#8a5a0b"/><circle cx="20" cy="37.2" r="2.4" fill="#1f4e8c"/></symbol>
+      <symbol id="s-bastos" viewBox="0 0 40 40"><path d="M16.5 38L13.5 11C13 4 17 2 20 2s7 2 6.5 9L23.5 38z" fill="#7a9a3f" stroke="#3c5a1c" stroke-width="1.6"/><circle cx="16.4" cy="13" r="2" fill="#3c5a1c"/><circle cx="23.4" cy="19" r="2" fill="#3c5a1c"/><circle cx="17" cy="26" r="1.8" fill="#3c5a1c"/><rect x="15.5" y="31" width="9" height="2.4" fill="#c0392b"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="todo" id="todo">
+    <header class="cabecera">
+      <h1>Las cuarenta</h1>
+      <p class="entrada" id="entrada">Toque la carta que pueda subir a su palo. Van en orden: después del as, el 2; después del 2, el 3…</p>
+      <div class="opciones" id="opciones" role="group" aria-label="Duración de la partida"></div>
+    </header>
+
+    <main class="mesa">
+      <h2 class="rotulo">Sus palos</h2>
+      <div class="montones" id="montones"></div>
+      <h2 class="rotulo">Sus cartas</h2>
+      <div class="mano" id="mano"></div>
+      <p class="mensaje" id="mensaje" aria-live="polite"></p>
+      <p class="quedan" id="quedan"></p>
+    </main>
+  </div>
+
+  <div class="final" id="final" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="final-titulo" aria-describedby="final-texto">
+      <div class="palitos" aria-hidden="true">
+        <svg><use href="#s-oros"/></svg><svg><use href="#s-copas"/></svg><svg><use href="#s-espadas"/></svg><svg><use href="#s-bastos"/></svg>
+      </div>
+      <h2 id="final-titulo">¡Enhorabuena!</h2>
+      <p id="final-texto">Ha completado los cuatro palos.</p>
+      <button class="otra" id="otra" type="button">Jugar otra vez</button>
+    </div>
+  </div>
+
+  <noscript><p class="mensaje">Para jugar hace falta activar JavaScript en el navegador.</p></noscript>
+
+  <script src="js/reglas.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>
